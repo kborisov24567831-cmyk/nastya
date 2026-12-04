@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Насти 💗</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(180deg, #ffb6d9 0%, #ffc9e3 42%, #ff8fc7 42%, #f06aab 100%);
+    font-family: 'Press Start 2P', monospace; overflow-x: hidden; padding: 20px 20px 120px; position: relative;
+  }
+  .cloud {
+    position: fixed; background: #fff0f7; opacity: 0.9;
+    box-shadow: 20px 0 0 #fff0f7, 40px 0 0 #fff0f7, 60px 0 0 #fff0f7, 20px -20px 0 #fff0f7, 40px -20px 0 #fff0f7;
+    width: 20px; height: 20px; z-index: 0; animation: drift linear infinite;
+  }
+  @keyframes drift { from { transform: translateX(-120px); } to { transform: translateX(110vw); } }
+  .particle {
+    position: fixed; width: 10px; height: 10px; z-index: 60; pointer-events: none;
+    animation: explode 1.2s ease-out forwards;
+  }
+  @keyframes explode {
+    0% { transform: translate(0,0) rotate(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx), var(--ty)) rotate(720deg) scale(0); opacity: 0; }
+  }
+  .card {
+    position: relative; z-index: 1; max-width: 640px; width: 100%;
+    background: #5c2a44; border: 6px solid #a84472; border-radius: 8px;
+    padding: 40px 30px; text-align: center;
+    box-shadow: inset 0 0 0 4px #401e30, 0 12px 0 #2d1422, 0 20px 40px rgba(120, 30, 70, 0.5);
+    animation: fadeIn 1.2s ease;
+    margin-top: 40px;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .envelope-wrap { display: inline-block; margin-bottom: 24px; animation: floatEnvelope 3s ease-in-out infinite; }
+  @keyframes floatEnvelope {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  .envelope {
+    width: 80px; height: 56px; position: relative; background: #ff9ecb; border: 4px solid #d65a94;
+    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.15), inset 4px 4px 0 rgba(255,255,255,0.35);
+  }
+  .envelope::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #ffb8da; clip-path: polygon(0 0, 50% 55%, 100% 0); border-bottom: 4px solid #d65a94;
+  }
+  .heart-pixel {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 28px; z-index: 2; animation: beat 1.5s ease-in-out infinite;
+  }
+  h1 { font-size: 1.3rem; color: #ffd6e8; margin-bottom: 12px; line-height: 1.6; text-shadow: 3px 3px 0 #a84472; }
+  .subtitle { color: #ff9ecb; font-size: 0.6rem; margin-bottom: 24px; letter-spacing: 1px; line-height: 1.8; }
+  .message { color: #fce4f0; font-size: 0.72rem; line-height: 2.4; margin-bottom: 20px; min-height: 60px; }
+  .typing::after { content: '▋'; color: #ff9ecb; animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .btn {
+    background: #ff6fb0; color: #fff; border: 4px solid #d65a94; padding: 16px 28px;
+    font-family: 'Press Start 2P', monospace; font-size: 0.65rem; cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.3), 0 6px 0 #a84472;
+    margin-top: 8px; line-height: 1.6;
+  }
+  .btn:hover { background: #ff8ac3; transform: translateY(-2px); box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.3), 0 8px 0 #a84472; }
+  .btn:active { transform: translateY(4px); box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.3), 0 2px 0 #a84472; }
+  .hidden { display: none; }
+  .music-toggle {
+    position: fixed; top: 16px; right: 16px; z-index: 100; width: 52px; height: 52px;
+    background: #5c2a44; border: 4px solid #a84472; border-radius: 6px; color: #ffd6e8;
+    font-size: 22px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease; box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3), 0 4px 0 #2d1422;
+  }
+  .music-toggle:hover { background: #7a3a5c; transform: translateY(-2px); box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3), 0 6px 0 #2d1422; }
+  .music-toggle:active { transform: translateY(2px); box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3), 0 2px 0 #2d1422; }
+  .music-toggle.playing { border-color: #ff6fb0; animation: musicPulse 2s ease-in-out infinite; }
+  @keyframes musicPulse {
+    0%, 100% { box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3), 0 4px 0 #2d1422, 0 0 0 0 rgba(255,111,176,0.6); }
+    50% { box-shadow: inset -3px -3px 0 rgba(0,0,0,0.3), 0 4px 0 #2d1422, 0 0 0 12px rgba(255,111,176,0); }
+  }
+  .quiz-question { color: #ffd6e8; font-size: 0.75rem; line-height: 2.2; margin-bottom: 24px; text-shadow: 2px 2px 0 #a84472; }
+  .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+  .option {
+    background: #7a3a5c; color: #fce4f0; border: 4px solid #a84472; padding: 16px;
+    font-family: 'Press Start 2P', monospace; font-size: 0.6rem; cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: inset -4px -4px 0 rgba(0,0,0,0.2), inset 4px 4px 0 rgba(255,255,255,0.1);
+    line-height: 1.8; text-align: left;
+  }
+  .option:hover { background: #8f4870; border-color: #d65a94; transform: translateX(4px); }
+  .option.correct { background: #ff6fb0; border-color: #d65a94; color: #fff; animation: correctPulse 0.5s ease; }
+  .option.wrong { background: #c0392b; border-color: #8b1e1e; color: #fff; animation: shake 0.4s ease; }
+  @keyframes correctPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+  .quiz-feedback { margin-top: 20px; font-size: 0.65rem; line-height: 1.8; min-height: 30px; }
+  .quiz-feedback.good { color: #ffb8da; }
+  .quiz-feedback.bad { color: #ff8a80; }
+  .progress { display: flex; justify-content: center; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .progress-heart { font-size: 18px; opacity: 0.3; transition: all 0.3s ease; }
+  .progress-heart.filled { opacity: 1; animation: beat 1.2s ease-in-out infinite; }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.25); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.18); }
+  }
+
+  .open-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 620px;
+    padding-top: 60px;
+    position: relative;
+  }
+  .stage-envelope {
+    position: relative;
+    width: 160px;
+    height: 112px;
+    perspective: 800px;
+    animation: envShake 0.6s ease-in-out;
+    margin-top: 20px;
+  }
+  @keyframes envShake {
+    0%, 100% { transform: rotate(0deg); }
+    15% { transform: rotate(-6deg); } 30% { transform: rotate(6deg); }
+    45% { transform: rotate(-4deg); } 60% { transform: rotate(4deg); }
+    75% { transform: rotate(-2deg); }
+  }
+  .stage-envelope .env-body {
+    position: absolute; inset: 0; background: #ff9ecb; border: 5px solid #d65a94;
+    box-shadow: inset -5px -5px 0 rgba(0,0,0,0.15), inset 5px 5px 0 rgba(255,255,255,0.35); z-index: 2;
+  }
+  .stage-envelope .env-flap {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #ffb8da; border: 5px solid #d65a94; clip-path: polygon(0 0, 50% 62%, 100% 0);
+    transform-origin: top center; transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 3; backface-visibility: hidden;
+  }
+  .stage-envelope.flap-open .env-flap { transform: rotateX(180deg); z-index: 1; }
+
+  .letter-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(64, 30, 48, 0.55);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+  }
+  .letter-overlay.show {
+    display: flex;
+    opacity: 1;
+  }
+  .letter-paper {
+    position: relative;
+    width: min(420px, 92vw);
+    max-height: 84vh;
+    overflow-y: auto;
+    background: #fff0f7;
+    border: 5px solid #ff6fb0;
+    border-radius: 6px;
+    padding: 34px 24px 34px;
+    color: #5c2a44;
+    text-align: center;
+    box-shadow:
+      0 0 0 4px #ffb6d9,
+      0 18px 50px rgba(90, 10, 50, 0.55);
+    transform: translateY(30px) scale(0.85);
+    opacity: 0;
+    transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.6s ease;
+  }
+  .letter-overlay.show .letter-paper {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  .letter-paper .lp-heart {
+    font-size: 42px;
+    display: block;
+    margin: 0 auto 12px;
+    animation: beat 1.2s ease-in-out infinite;
+  }
+  .letter-paper h2 {
+    color: #a84472;
+    font-size: 0.85rem;
+    line-height: 2;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px 0 #ffd6e8;
+  }
+  .letter-paper p {
+    font-size: 0.62rem;
+    line-height: 2.3;
+    margin-bottom: 12px;
+    color: #5c2a44;
+  }
+  .letter-paper .lp-question {
+    color: #a84472;
+    font-size: 0.72rem;
+    line-height: 2;
+    margin: 20px 0 14px;
+    text-shadow: 2px 2px 0 #ffd6e8;
+  }
+  .letter-paper .lp-signature {
+    color: #a84472;
+    font-size: 0.55rem;
+    line-height: 2;
+    text-align: right;
+    margin-top: 14px;
+  }
+
+  .grass-block {
+    position: fixed; bottom: 0; left: 0; width: 100%; height: 60px;
+    background: repeating-linear-gradient(90deg, #f06aab 0 20px, #ff8fc7 20px 40px), #ff8fc7;
+    border-top: 8px solid #d65a94; z-index: 0;
+  }
+  @media (max-width: 480px) {
+    body { padding: 12px 12px 100px; }
+    .card { padding: 28px 16px; border-width: 4px; margin-top: 20px; }
+    h1 { font-size: 1rem; }
+    .message { font-size: 0.6rem; line-height: 2.2; }
+    .btn { font-size: 0.55rem; padding: 14px 20px; }
+    .quiz-question { font-size: 0.6rem; }
+    .option { font-size: 0.5rem; padding: 12px; }
+    .progress-heart { font-size: 14px; }
+    .music-toggle { width: 44px; height: 44px; font-size: 18px; }
+    .open-stage { min-height: 460px; padding-top: 40px; }
+    .stage-envelope { width: 130px; height: 91px; }
+    .letter-paper { padding: 26px 16px; }
+    .letter-paper h2 { font-size: 0.7rem; }
+    .letter-paper p { font-size: 0.53rem; }
+    .letter-paper .lp-question { font-size: 0.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Твой аудиофайл: положи london.mp3 рядом с index.html -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="london.mp3" type="audio/mpeg">
+  <source src="./london.mp3" type="audio/mpeg">
+  <source src="music/london.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-toggle" id="musicToggle" title="Музыка">🎵</button>
+
+<div class="cloud" style="top: 8%; animation-duration: 40s;"></div>
+<div class="cloud" style="top: 18%; animation-duration: 55s; animation-delay: -20s;"></div>
+<div class="cloud" style="top: 28%; animation-duration: 48s; animation-delay: -35s;"></div>
+
+<div class="card">
+  <div id="intro">
+    <div class="envelope-wrap">
+      <div class="envelope"><span class="heart-pixel">💗</span></div>
+    </div>
+    <h1>Настя, привет</h1>
+    <p class="subtitle">Чтобы открыть открытку —<br>ответь на вопросы 💗</p>
+    <div class="message" id="typed"></div>
+    <button class="btn" id="startBtn">Начать 💗</button>
+  </div>
+
+  <div id="quiz" class="hidden">
+    <h1>Проверка 💗</h1>
+    <p class="subtitle">Слушала ли ты меня?</p>
+    <div class="progress" id="progress"></div>
+    <div class="quiz-question" id="questionText"></div>
+    <div class="quiz-options" id="options"></div>
+    <div class="quiz-feedback" id="feedback"></div>
+  </div>
+
+  <div id="final" class="hidden">
+    <div class="open-stage">
+      <div class="stage-envelope" id="stageEnvelope">
+        <div class="env-body"></div>
+        <div class="env-flap"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ЦЕНТРАЛЬНАЯ БУМАЖКА С ПРИЗНАНИЕМ -->
+<div class="letter-overlay" id="letterOverlay">
+  <div class="letter-paper">
+    <span class="lp-heart">💗</span>
+    <h2>Настя, ты мне очень нравишься 💗</h2>
+    <p>Ты — человек, рядом с которым я чувствую себя по-настоящему счастливым. Каждый раз, когда ты рядом, всё становится ярче. Я думаю о тебе постоянно и хочу, чтобы ты это знала.</p>
+    <p class="lp-question"><strong>Это взаимно?</strong></p>
+    <p class="lp-signature">— навсегда твой Кирилл</p>
+  </div>
+</div>
+
+<div class="grass-block"></div>
+
+<script>
+  // ============ МУЗЫКА (только кнопка 🎵, без плеера) ============
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  let musicPlaying = false;
+
+  bgMusic.volume = 0.6;
+
+  function syncPlaying(on) {
+    musicPlaying = on;
+    musicToggle.classList.toggle('playing', on);
+    musicToggle.textContent = on ? '🔊' : '🎵';
+  }
+
+  function playMusic() {
+    bgMusic.play().then(() => syncPlaying(true)).catch(() => syncPlaying(false));
+  }
+
+  function pauseMusic() {
+    bgMusic.pause();
+    syncPlaying(false);
+  }
+
+  musicToggle.addEventListener('click', () => {
+    musicPlaying ? pauseMusic() : playMusic();
+  });
+
+  let musicAutoStarted = false;
+  function tryAutoStartMusic() {
+    if (musicAutoStarted) return;
+    musicAutoStarted = true;
+    if (!musicPlaying) playMusic();
+  }
+  document.addEventListener('click', tryAutoStartMusic, { once: true });
+  document.addEventListener('touchstart', tryAutoStartMusic, { once: true });
+
+  // ============ ЗВУКИ КВЕСТА ============
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let audioCtx = null;
+  function ensureCtx() {
+    if (!audioCtx) audioCtx = new AudioCtx();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+  }
+  function beep(freq, duration, type = 'square', volume = 0.04) {
+    try {
+      ensureCtx();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.value = volume;
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+  const soundCorrect = () => { beep(880, 0.08); setTimeout(() => beep(1320, 0.12), 80); };
+  const soundWrong   = () => { beep(220, 0.15, 'sawtooth'); setTimeout(() => beep(150, 0.2, 'sawtooth'), 150); };
+
+  // ============ ПЕЧАТАЮЩИЙСЯ ТЕКСТ ============
+  const text = 'Мы познакомились в школе. Я много тебе рассказывал — про водное поло, сборную СПб, «Малину Молл». А ты слушала.';
+  const el = document.getElementById('typed');
+  let idx = 0;
+  function type() {
+    if (idx < text.length) {
+      el.textContent += text.charAt(idx);
+      el.classList.add('typing');
+      idx++;
+      setTimeout(type, 45);
+    } else {
+      el.classList.remove('typing');
+    }
+  }
+  type();
+
+  // ============ ЧАСТИЦЫ ============
+  const colors = ['#ffd6e8', '#ff9ecb', '#ff6fb0', '#f06aab', '#ffb8da', '#d65a94', '#fff0f7'];
+  function spawnParticles(x, y, count = 40, spread = 220) {
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.boxShadow = 'inset -2px -2px 0 rgba(0,0,0,0.25), inset 2px 2px 0 rgba(255,255,255,0.4)';
+      const angle = Math.random() * Math.PI * 2;
+      const dist = 60 + Math.random() * spread;
+      p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      p.style.setProperty('--ty', Math.sin(angle) * dist - 40 + 'px');
+      p.style.animationDuration = (0.9 + Math.random() * 0.9) + 's';
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), 2000);
+    }
+  }
+  function spawnParticlesFromEl(origin, count = 40) {
+    const rect = origin.getBoundingClientRect();
+    spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2, count, 220);
+  }
+  function spawnBigBurst() {
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    spawnParticles(cx, cy, 80, 380);
+    setTimeout(() => spawnParticles(cx, cy - 100, 60, 300), 300);
+    setTimeout(() => spawnParticles(cx, cy + 50, 50, 280), 600);
+  }
+
+  // ============ КВЕСТ: 3 вопроса ============
+  const startBtn = document.getElementById('startBtn');
+  startBtn.addEventListener('click', () => {
+    document.getElementById('intro').classList.add('hidden');
+    document.getElementById('quiz').classList.remove('hidden');
+    startQuiz();
+  });
+
+  const questions = [
+    {
+      q: 'Чем я занимаюсь?',
+      options: ['Водным поло', 'Плаванием', 'Футболом', 'Борьбой'],
+      correct: 0,
+      good: 'Точно! Водное поло 💧',
+      bad: 'Не угадала... водное поло!'
+    },
+    {
+      q: 'В какой я сборной?',
+      options: ['Москвы', 'Санкт-Петербурга', 'Казани', 'Новосибирска'],
+      correct: 1,
+      good: 'Да! Сборная СПб 🏙️',
+      bad: 'Почти! Сборная Санкт-Петербурга.'
+    },
+    {
+      q: 'Где я занимаюсь?',
+      options: ['В Галактике', 'В Малине Молл', 'В Охта Молл', 'В Лондон Молл'],
+      correct: 1,
+      good: 'Верно! Малина Молл 🍓',
+      bad: 'Неа — в Малине Молл!'
+    }
+  ];
+
+  let currentQ = 0;
+  let score = 0;
+  const progressEl = document.getElementById('progress');
+  const questionText = document.getElementById('questionText');
+  const optionsEl = document.getElementById('options');
+  const feedbackEl = document.getElementById('feedback');
+
+  function buildProgress() {
+    progressEl.innerHTML = '';
+    questions.forEach((_, i) => {
+      const h = document.createElement('span');
+      h.className = 'progress-heart';
+      h.textContent = '💗';
+      if (i < score) h.classList.add('filled');
+      progressEl.appendChild(h);
+    });
+  }
+
+  function startQuiz() {
+    currentQ = 0; score = 0; buildProgress(); showQuestion();
+  }
+
+  function showQuestion() {
+    feedbackEl.textContent = '';
+    feedbackEl.className = 'quiz-feedback';
+    if (currentQ >= questions.length) { setTimeout(showFinal, 600); return; }
+    const q = questions[currentQ];
+    questionText.textContent = `${currentQ + 1}/${questions.length}. ${q.q}`;
+    optionsEl.innerHTML = '';
+    q.options.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'option';
+      btn.textContent = opt;
+      btn.addEventListener('click', () => handleAnswer(i, btn));
+      optionsEl.appendChild(btn);
+    });
+  }
+
+  function handleAnswer(selected, btnEl) {
+    const q = questions[currentQ];
+    const allOptions = optionsEl.querySelectorAll('.option');
+    allOptions.forEach(b => b.style.pointerEvents = 'none');
+    if (selected === q.correct) {
+      btnEl.classList.add('correct'); score++;
+      feedbackEl.textContent = q.good; feedbackEl.className = 'quiz-feedback good';
+      soundCorrect(); spawnParticlesFromEl(btnEl, 20);
+    } else {
+      btnEl.classList.add('wrong');
+      allOptions[q.correct].classList.add('correct');
+      feedbackEl.textContent = q.bad; feedbackEl.className = 'quiz-feedback bad';
+      soundWrong();
+    }
+    buildProgress();
+    setTimeout(() => { currentQ++; showQuestion(); }, 1600);
+  }
+
+  // ============ ФИНАЛ: конверт раскрывается → бумажка в центре ============
+  function showFinal() {
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+    const stageEnvelope = document.getElementById('stageEnvelope');
+    const overlay = document.getElementById('letterOverlay');
+
+    setTimeout(() => {
+      stageEnvelope.classList.add('flap-open');
+      beep(700, 0.1);
+    }, 650);
+
+    setTimeout(() => {
+      overlay.classList.add('show');
+      spawnBigBurst();
+      beep(523, 0.15); setTimeout(() => beep(659, 0.15), 150);
+      setTimeout(() => beep(784, 0.15), 300); setTimeout(() => beep(1047, 0.4), 450);
+      playMusic();
+    }, 1600);
+
+    setTimeout(() => spawnBigBurst(), 2800);
+  }
+</script>
+</body>
+</html>
